@@ -1,0 +1,4 @@
+*
+!*.cs
+!Settings.csproj
+!packages.lock.json

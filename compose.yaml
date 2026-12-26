@@ -1,0 +1,24 @@
+services:
+  config:
+    build: .
+    ports:
+      - "127.0.0.1:5082:8080"
+    environment:
+      REDIS_ENDPOINT: redis:6379
+      CACHE_TTL_SECONDS: 30
+    volumes:
+      - state:/state
+    depends_on:
+      redis:
+        condition: service_healthy
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "no", "--save", ""]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  state:
